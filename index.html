@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>for muskan ˚✿</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #faf7f2;
+      --warm-white: #fefcf8;
+      --blush: #f0e6dc;
+      --soft-rose: #e8d5c8;
+      --muted-sage: #c8d4c0;
+      --dusty-lavender: #dcd4e4;
+      --warm-brown: #8b6f5e;
+      --text-dark: #2c2420;
+      --text-mid: #6b5650;
+      --text-light: #a89590;
+      --lily-cream: #fef9ee;
+      --lily-pink: #fde8f0;
+      --lily-lavender: #ede8f8;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--text-dark);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+      cursor: default;
+    }
+
+    /* ── MUSIC PLAYER ── */
+    #music-player {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    #music-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid var(--soft-rose);
+      background: var(--warm-white);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 20px rgba(139,111,94,0.12);
+    }
+
+    #music-btn:hover {
+      background: var(--blush);
+      transform: scale(1.05);
+    }
+
+    #music-btn svg { transition: opacity 0.3s; }
+
+    #song-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 11px;
+      color: var(--text-light);
+      letter-spacing: 0.05em;
+      opacity: 0;
+      transition: opacity 0.4s;
+      text-align: right;
+      max-width: 160px;
+    }
+
+    #song-label.visible { opacity: 1; }
+
+    /* ── FLOATING FLOWERS ── */
+    .float-flower {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.18;
+      animation: floatSlow 14s ease-in-out infinite;
+    }
+
+    .float-flower:nth-child(2) { animation-delay: -5s; animation-duration: 18s; }
+    .float-flower:nth-child(3) { animation-delay: -9s; animation-duration: 12s; }
+    .float-flower:nth-child(4) { animation-delay: -3s; animation-duration: 20s; }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      33% { transform: translateY(-18px) rotate(4deg); }
+      66% { transform: translateY(8px) rotate(-3deg); }
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-texture {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 20% 30%, rgba(232,213,200,0.35) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 60% at 80% 70%, rgba(220,212,228,0.3) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .lily-top {
+      margin-bottom: 2rem;
+      animation: bloomIn 1.2s ease both;
+    }
+
+    @keyframes bloomIn {
+      from { opacity: 0; transform: scale(0.85) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(4rem, 12vw, 9rem);
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      line-height: 0.9;
+      color: var(--text-dark);
+      animation: fadeUp 1s 0.3s ease both;
+    }
+
+    .hero-name em {
+      font-style: italic;
+      color: var(--warm-brown);
+    }
+
+    .hero-sub {
+      font-family: 'Jost', sans-serif;
+      font-weight: 200;
+      font-size: 0.85rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-top: 1.5rem;
+      animation: fadeUp 1s 0.6s ease both;
+    }
+
+    .hero-divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 2rem 0;
+      animation: fadeUp 1s 0.8s ease both;
+    }
+
+    .hero-divider-line {
+      width: 60px;
+      height: 0.5px;
+      background: var(--soft-rose);
+    }
+
+    .hero-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--text-mid);
+      max-width: 420px;
+      line-height: 1.7;
+      animation: fadeUp 1s 1s ease both;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      animation: fadeUp 1s 1.5s ease both;
+    }
+
+    .scroll-hint span {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-light);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--soft-rose), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.2); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SECTION BASE ── */
+    section {
+      padding: 5rem 2rem;
+      position: relative;
+    }
+
+    .section-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--text-dark);
+    }
+
+    .section-title em { font-style: italic; color: var(--warm-brown); }
+
+    /* ── PHOTOS SECTION ── */
+    #photos {
+      background: var(--warm-white);
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    .photos-header {
+      max-width: 900px;
+      margin: 0 auto 3rem;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .photos-caption {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      color: var(--text-mid);
+      font-size: 1rem;
+      max-width: 200px;
+      text-align: right;
+      line-height: 1.6;
+    }
+
+    /* Masonry-ish grid */
+    .photo-grid {
+      max-width: 960px;
+      margin: 0 auto;
+      columns: 3;
+      column-gap: 1rem;
+      gap: 1rem;
+    }
+
+    @media (max-width: 720px) { .photo-grid { columns: 2; } }
+    @media (max-width: 480px) { .photo-grid { columns: 1; } }
+
+    .photo-item {
+      break-inside: avoid;
+      margin-bottom: 1rem;
+      position: relative;
+      overflow: hidden;
+      border-radius: 2px;
+    }
+
+    .photo-item img {
+      width: 100%;
+      display: block;
+      transition: transform 0.6s ease;
+      filter: saturate(0.92) brightness(1.02);
+    }
+
+    .photo-item:hover img { transform: scale(1.03); }
+
+    .photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(44,36,32,0.5) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.4s;
+      display: flex;
+      align-items: flex-end;
+      padding: 1rem;
+    }
+
+    .photo-item:hover .photo-overlay { opacity: 1; }
+
+    .photo-caption-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      color: white;
+      font-size: 0.9rem;
+    }
+
+    /* ── NOTES SECTION ── */
+    #notes {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 6rem 2rem;
+    }
+
+    .notes-header {
+      margin-bottom: 3.5rem;
+    }
+
+    .note-card {
+      border-top: 0.5px solid var(--soft-rose);
+      padding: 2rem 0;
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 2rem;
+      align-items: start;
+      transition: background 0.3s;
+      cursor: pointer;
+    }
+
+    @media (max-width: 600px) {
+      .note-card { grid-template-columns: 1fr; gap: 0.75rem; }
+    }
+
+    .note-card:last-child { border-bottom: 0.5px solid var(--soft-rose); }
+
+    .note-trigger {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--text-light);
+      padding-top: 2px;
+    }
+
+    .note-content {
+      overflow: hidden;
+    }
+
+    .note-content p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      line-height: 1.75;
+      color: var(--text-dark);
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease, opacity 0.4s ease;
+      opacity: 0;
+    }
+
+    .note-card.open .note-content p {
+      max-height: 300px;
+      opacity: 1;
+    }
+
+    .note-toggle {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 0.5rem;
+    }
+
+    .note-toggle-line {
+      width: 20px;
+      height: 0.5px;
+      background: var(--soft-rose);
+      transition: width 0.3s;
+    }
+
+    .note-card.open .note-toggle-line { width: 35px; }
+
+    .note-mini-lily {
+      margin-top: 1rem;
+      opacity: 0;
+      transition: opacity 0.4s 0.2s;
+    }
+
+    .note-card.open .note-mini-lily { opacity: 1; }
+
+    /* ── FLOWER STRIP ── */
+    .flower-strip {
+      padding: 3rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      overflow: hidden;
+      background: var(--blush);
+    }
+
+    .flower-strip svg {
+      opacity: 0.7;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+
+    .flower-strip svg:hover {
+      transform: scale(1.15) rotate(5deg);
+      opacity: 1;
+    }
+
+    /* ── TIMELINE / MEMORIES ── */
+    #memories {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    .memory-item {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 2rem;
+      margin-bottom: 3rem;
+      align-items: start;
+    }
+
+    .memory-dot-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 6px;
+    }
+
+    .memory-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--soft-rose);
+      border: 2px solid var(--warm-brown);
+      flex-shrink: 0;
+    }
+
+    .memory-line {
+      width: 1px;
+      flex: 1;
+      min-height: 60px;
+      background: linear-gradient(to bottom, var(--soft-rose), transparent);
+      margin-top: 8px;
+    }
+
+    .memory-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: var(--text-dark);
+    }
+
+    .memory-text strong {
+      display: block;
+      font-weight: 400;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      font-family: 'Jost', sans-serif;
+      margin-bottom: 0.4rem;
+    }
+
+    /* ── CLOSING ── */
+    #closing {
+      text-align: center;
+      padding: 6rem 2rem 8rem;
+      background: var(--warm-white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .closing-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 50% 100%, rgba(232,213,200,0.4) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .closing-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--text-dark);
+      line-height: 1.15;
+      margin: 2rem 0 1.5rem;
+    }
+
+    .closing-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--text-mid);
+      max-width: 400px;
+      margin: 0 auto 2rem;
+      line-height: 1.8;
+    }
+
+    .closing-sig {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.4rem;
+      color: var(--warm-brown);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 1.5rem 2rem;
+      text-align: center;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      border-top: 0.5px solid var(--blush);
+    }
+
+    /* ── OBSERVE FADE ── */
+    .observe {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .observe.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* stagger */
+    .observe:nth-child(2) { transition-delay: 0.1s; }
+    .observe:nth-child(3) { transition-delay: 0.2s; }
+    .observe:nth-child(4) { transition-delay: 0.3s; }
+  </style>
+</head>
+<body>
+
+<!-- FLOATING BG FLOWERS -->
+<div class="float-flower" style="top:8%; left:3%">
+  <svg width="80" height="100" viewBox="0 0 80 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="35" cy="45" rx="8" ry="20" fill="#fde8f0" transform="rotate(-15 35 45)"/>
+    <ellipse cx="45" cy="40" rx="8" ry="20" fill="#fde8f0" transform="rotate(15 45 40)"/>
+    <ellipse cx="28" cy="38" rx="7" ry="18" fill="#ede8f8" transform="rotate(-40 28 38)"/>
+    <ellipse cx="52" cy="38" rx="7" ry="18" fill="#ede8f8" transform="rotate(40 52 38)"/>
+    <circle cx="40" cy="42" r="5" fill="#f5c842" opacity="0.7"/>
+    <line x1="40" y1="70" x2="40" y2="95" stroke="#7ec48a" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="30" cy="82" rx="10" ry="5" fill="#a8d4a0" transform="rotate(-30 30 82)" opacity="0.7"/>
+  </svg>
+</div>
+<div class="float-flower" style="top:25%; right:2%">
+  <svg width="60" height="80" viewBox="0 0 60 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="28" cy="32" rx="6" ry="16" fill="#fef9ee" transform="rotate(-10 28 32)"/>
+    <ellipse cx="35" cy="28" rx="6" ry="16" fill="#fef9ee" transform="rotate(20 35 28)"/>
+    <ellipse cx="20" cy="28" rx="5" ry="14" fill="#ddf0e8" transform="rotate(-35 20 28)"/>
+    <ellipse cx="43" cy="28" rx="5" ry="14" fill="#ddf0e8" transform="rotate(35 43 28)"/>
+    <circle cx="30" cy="30" r="4" fill="#f5c842" opacity="0.8"/>
+    <line x1="30" y1="50" x2="30" y2="74" stroke="#7ec48a" stroke-width="1.5" stroke-linecap="round"/>
+  </svg>
+</div>
+<div class="float-flower" style="bottom:15%; left:5%">
+  <svg width="70" height="90" viewBox="0 0 70 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="32" cy="38" rx="7" ry="18" fill="#fde8f0" transform="rotate(-5 32 38)"/>
+    <ellipse cx="40" cy="34" rx="7" ry="18" fill="#ede8f8" transform="rotate(25 40 34)"/>
+    <ellipse cx="22" cy="34" rx="6" ry="16" fill="#fef9ee" transform="rotate(-30 22 34)"/>
+    <circle cx="34" cy="38" r="4.5" fill="#f5c842" opacity="0.75"/>
+    <line x1="34" y1="62" x2="34" y2="85" stroke="#7ec48a" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="24" cy="75" rx="9" ry="4" fill="#a8d4a0" transform="rotate(-25 24 75)" opacity="0.6"/>
+  </svg>
+</div>
+<div class="float-flower" style="bottom:30%; right:4%">
+  <svg width="55" height="72" viewBox="0 0 55 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="26" cy="28" rx="6" ry="15" fill="#ddf0e8" transform="rotate(-8 26 28)"/>
+    <ellipse cx="33" cy="24" rx="6" ry="15" fill="#fde8f0" transform="rotate(18 33 24)"/>
+    <ellipse cx="18" cy="25" rx="5" ry="13" fill="#ede8f8" transform="rotate(-28 18 25)"/>
+    <circle cx="28" cy="28" r="3.5" fill="#f5c842" opacity="0.8"/>
+    <line x1="28" y1="46" x2="28" y2="68" stroke="#7ec48a" stroke-width="1.5" stroke-linecap="round"/>
+  </svg>
+</div>
+
+<!-- MUSIC PLAYER -->
+<div id="music-player">
+  <div id="song-label">♩ can't help falling in love</div>
+  <button id="music-btn" aria-label="Toggle music" onclick="toggleMusic()">
+    <svg id="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8 5l11 7-11 7V5z" fill="#8b6f5e"/>
+    </svg>
+    <svg id="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:none">
+      <rect x="6" y="4" width="4" height="16" rx="1" fill="#8b6f5e"/>
+      <rect x="14" y="4" width="4" height="16" rx="1" fill="#8b6f5e"/>
+    </svg>
+  </button>
+</div>
+<audio id="bg-audio" loop>
+  <!-- Uses YouTube embed approach via iframe hidden -->
+</audio>
+
+<!-- Hidden YouTube iframe for music -->
+<iframe id="yt-player"
+  src=""
+  style="position:fixed;bottom:-200px;right:-200px;width:1px;height:1px;opacity:0;pointer-events:none;"
+  allow="autoplay"
+  frameborder="0">
+</iframe>
+
+<!-- ══════════════════════════════ HERO ══════════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg-texture"></div>
+
+  <!-- Big lily bouquet -->
+  <div class="lily-top">
+    <svg width="320" height="160" viewBox="0 0 320 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- stems -->
+      <line x1="60" y1="155" x2="54" y2="100" stroke="#5a9e6a" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="95" y1="155" x2="90" y2="88" stroke="#5a9e6a" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="130" y1="155" x2="128" y2="78" stroke="#5a9e6a" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="160" y1="155" x2="160" y2="70" stroke="#5a9e6a" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="190" y1="155" x2="192" y2="78" stroke="#5a9e6a" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="225" y1="155" x2="230" y2="88" stroke="#5a9e6a" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="260" y1="155" x2="266" y2="100" stroke="#5a9e6a" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- leaves -->
+      <ellipse cx="74" cy="130" rx="16" ry="7" fill="#7ec48a" transform="rotate(-30 74 130)" opacity="0.7"/>
+      <ellipse cx="110" cy="120" rx="15" ry="6" fill="#7ec48a" transform="rotate(-20 110 120)" opacity="0.6"/>
+      <ellipse cx="210" cy="120" rx="15" ry="6" fill="#7ec48a" transform="rotate(20 210 120)" opacity="0.6"/>
+      <ellipse cx="246" cy="130" rx="16" ry="7" fill="#7ec48a" transform="rotate(30 246 130)" opacity="0.7"/>
+      <!-- lily 1 - cream -->
+      <ellipse cx="54" cy="86" rx="9" ry="20" fill="#fef9ee" transform="rotate(-20 54 86)"/>
+      <ellipse cx="65" cy="80" rx="9" ry="20" fill="#fef9ee" transform="rotate(15 65 80)"/>
+      <ellipse cx="43" cy="80" rx="8" ry="18" fill="#fef9ee" transform="rotate(-50 43 80)"/>
+      <circle cx="54" cy="86" r="5" fill="#f5c842" opacity="0.85"/>
+      <!-- stamens -->
+      <line x1="54" y1="81" x2="54" y2="74" stroke="#c8a000" stroke-width="1" stroke-linecap="round"/>
+      <line x1="56" y1="82" x2="58" y2="75" stroke="#c8a000" stroke-width="1" stroke-linecap="round"/>
+      <line x1="52" y1="82" x2="50" y2="75" stroke="#c8a000" stroke-width="1" stroke-linecap="round"/>
+      <!-- lily 2 - blush pink -->
+      <ellipse cx="90" cy="74" rx="9" ry="20" fill="#fde8f0" transform="rotate(-15 90 74)"/>
+      <ellipse cx="102" cy="68" rx="9" ry="20" fill="#fde8f0" transform="rotate(20 102 68)"/>
+      <ellipse cx="78" cy="68" rx="8" ry="18" fill="#fde8f0" transform="rotate(-45 78 68)"/>
+      <circle cx="90" cy="74" r="5" fill="#f5c842" opacity="0.85"/>
+      <line x1="90" y1="69" x2="90" y2="62" stroke="#c8a000" stroke-width="1" stroke-linecap="round"/>
+      <line x1="92" y1="70" x2="95" y2="63" stroke="#c8a000" stroke-width="1" stroke-linecap="round"/>
+      <!-- lily 3 - lavender -->
+      <ellipse cx="128" cy="64" rx="10" ry="22" fill="#ede8f8" transform="rotate(-10 128 64)"/>
+      <ellipse cx="141" cy="57" rx="10" ry="22" fill="#ede8f8" transform="rotate(20 141 57)"/>
+      <ellipse cx="115" cy="58" rx="9" ry="20" fill="#ede8f8" transform="rotate(-38 115 58)"/>
+      <circle cx="128" cy="64" r="5.5" fill="#f5c842" opacity="0.85"/>
+      <line x1="128" y1="58" x2="128" y2="50" stroke="#c8a000" stroke-width="1" stroke-linecap="round"/>
+      <!-- lily 4 - center white (biggest) -->
+      <ellipse cx="160" cy="54" rx="11" ry="24" fill="#fafafa" transform="rotate(-5 160 54)"/>
+      <ellipse cx="174" cy="46" rx="11" ry="24" fill="#fafafa" transform="rotate(22 174 46)"/>
+      <ellipse cx="146" cy="47" rx="10" ry="22" fill="#fafafa" transform="rotate(-28 146 47)"/>
+      <circle cx="160" cy="54" r="6" fill="#f5c842" opacity="0.9"/>
+      <line x1="160" y1="48" x2="160" y2="39" stroke="#c8a000" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="163" y1="49" x2="167" y2="41" stroke="#c8a000" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="157" y1="49" x2="153" y2="41" stroke="#c8a000" stroke-width="1.2" stroke-linecap="round"/>
+      <!-- lily 5 - soft green -->
+      <ellipse cx="192" cy="64" rx="10" ry="22" fill="#ddf0e8" transform="rotate(10 192 64)"/>
+      <ellipse cx="205" cy="57" rx="10" ry="22" fill="#ddf0e8" transform="rotate(38 205 57)"/>
+      <ellipse cx="179" cy="58" rx="9" ry="20" fill="#ddf0e8" transform="rotate(-20 179 58)"/>
+      <circle cx="192" cy="64" r="5.5" fill="#f5c842" opacity="0.85"/>
+      <!-- lily 6 - warm peach -->
+      <ellipse cx="230" cy="74" rx="9" ry="20" fill="#fde8d8" transform="rotate(15 230 74)"/>
+      <ellipse cx="242" cy="68" rx="9" ry="20" fill="#fde8d8" transform="rotate(45 242 68)"/>
+      <ellipse cx="218" cy="68" rx="8" ry="18" fill="#fde8d8" transform="rotate(-15 218 68)"/>
+      <circle cx="230" cy="74" r="5" fill="#f5c842" opacity="0.85"/>
+      <!-- lily 7 - cream right -->
+      <ellipse cx="266" cy="86" rx="9" ry="20" fill="#fef9ee" transform="rotate(20 266 86)"/>
+      <ellipse cx="278" cy="80" rx="9" ry="20" fill="#fef9ee" transform="rotate(50 278 80)"/>
+      <ellipse cx="254" cy="80" rx="8" ry="18" fill="#fef9ee" transform="rotate(-10 254 80)"/>
+      <circle cx="266" cy="86" r="5" fill="#f5c842" opacity="0.85"/>
+      <!-- ribbon -->
+      <path d="M90 148 Q160 158 230 148" stroke="#e8a0b4" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <h1 class="hero-name">mus<em>kan</em></h1>
+  <p class="hero-sub">a little piece of forever</p>
+
+  <div class="hero-divider">
+    <div class="hero-divider-line"></div>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <ellipse cx="8" cy="9" rx="3" ry="6" fill="#fde8f0"/>
+      <ellipse cx="11" cy="7" rx="3" ry="6" fill="#ede8f8" transform="rotate(30 11 7)"/>
+      <ellipse cx="5" cy="7" rx="3" ry="6" fill="#ddf0e8" transform="rotate(-30 5 7)"/>
+      <circle cx="8" cy="9" r="1.5" fill="#f5c842" opacity="0.9"/>
+    </svg>
+    <div class="hero-divider-line"></div>
+  </div>
+
+  <p class="hero-quote">"i made this for you. for every quiet moment when you need to remember that you are so, so loved."</p>
+
+  <div class="scroll-hint">
+    <span>scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ PHOTOS ══════════════════════════════ -->
+<section id="photos">
+  <div class="photos-header observe">
+    <div>
+      <span class="section-label">our memories</span>
+      <h2 class="section-title">every little <em>moment</em></h2>
+    </div>
+    <p class="photos-caption">all my favourite days have you in them</p>
+  </div>
+
+  <div class="photo-grid">
+    <div class="photo-item observe">
+      <img src="photos/IMG_0189.jpeg" alt="us" loading="lazy"/>
+      <div class="photo-overlay"><span class="photo-caption-text">my favourite chaos</span></div>
+    </div>
+    <div class="photo-item observe">
+      <img src="photos/IMG_0001.jpeg" alt="us" loading="lazy"/>
+      <div class="photo-overlay"><span class="photo-caption-text">mirror selfies always</span></div>
+    </div>
+    <div class="photo-item observe">
+      <img src="photos/IMG_0006.jpeg" alt="us" loading="lazy"/>
+      <div class="photo-overlay"><span class="photo-caption-text">the grumpy octopus era</span></div>
+    </div>
+    <div class="photo-item observe">
+      <img src="photos/IMG_3157.jpeg" alt="us" loading="lazy"/>
+      <div class="photo-overlay"><span class="photo-caption-text">"paris"</span></div>
+    </div>
+    <div class="photo-item observe">
+      <img src="photos/IMG_2880.jpeg" alt="us" loading="lazy"/>
+      <div class="photo-overlay"><span class="photo-caption-text">bug eyes and big love</span></div>
+    </div>
+    <div class="photo-item observe">
+      <img src="photos/IMG_2864.jpeg" alt="us" loading="lazy"/>
+      <div class="photo-overlay"><span class="photo-caption-text">concert nights</span></div>
+    </div>
+    <div class="photo-item observe">
+      <img src="photos/IMG_8361.jpeg" alt="us" loading="lazy"/>
+      <div class="photo-overlay"><span class="photo-caption-text">golden lights</span></div>
+    </div>
+    <div class="photo-item observe">
+      <img src="photos/IMG_2825.jpeg" alt="us" loading="lazy"/>
+      <div class="photo-overlay"><span class="photo-caption-text">confetti kisses</span></div>
+    </div>
+    <div class="photo-item observe">
+      <img src="photos/IMG_2686.jpeg" alt="us" loading="lazy"/>
+      <div class="photo-overlay"><span class="photo-caption-text">all white, all right</span></div>
+    </div>
+    <div class="photo-item observe">
+      <img src="photos/IMG_2645.jpeg" alt="us" loading="lazy"/>
+      <div class="photo-overlay"><span class="photo-caption-text">night out together</span></div>
+    </div>
+    <div class="photo-item observe">
+      <img src="photos/IMG_2510.jpeg" alt="us" loading="lazy"/>
+      <div class="photo-overlay"><span class="photo-caption-text">bathroom mirror, best smiles</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ FLOWER STRIP ══════════════════════════════ -->
+<div class="flower-strip">
+  <!-- Lily 1 -->
+  <svg width="50" height="70" viewBox="0 0 50 70" fill="none">
+    <line x1="25" y1="68" x2="24" y2="45" stroke="#5a9e6a" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="25" cy="38" rx="7" ry="16" fill="#fde8f0" transform="rotate(-5 25 38)"/>
+    <ellipse cx="33" cy="33" rx="7" ry="16" fill="#fde8f0" transform="rotate(25 33 33)"/>
+    <ellipse cx="17" cy="33" rx="6" ry="14" fill="#fde8f0" transform="rotate(-30 17 33)"/>
+    <circle cx="25" cy="37" r="4" fill="#f5c842" opacity="0.85"/>
+  </svg>
+  <!-- Lily 2 -->
+  <svg width="44" height="62" viewBox="0 0 44 62" fill="none">
+    <line x1="22" y1="60" x2="22" y2="40" stroke="#5a9e6a" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="22" cy="32" rx="6" ry="14" fill="#ede8f8" transform="rotate(0 22 32)"/>
+    <ellipse cx="29" cy="27" rx="6" ry="14" fill="#ede8f8" transform="rotate(22 29 27)"/>
+    <ellipse cx="15" cy="27" rx="5" ry="12" fill="#ede8f8" transform="rotate(-22 15 27)"/>
+    <circle cx="22" cy="31" r="3.5" fill="#f5c842" opacity="0.85"/>
+  </svg>
+  <!-- Lily 3 big center -->
+  <svg width="60" height="80" viewBox="0 0 60 80" fill="none">
+    <line x1="30" y1="78" x2="30" y2="52" stroke="#5a9e6a" stroke-width="2.5" stroke-linecap="round"/>
+    <ellipse cx="30" cy="42" rx="9" ry="22" fill="#fef9ee" transform="rotate(0 30 42)"/>
+    <ellipse cx="41" cy="35" rx="9" ry="22" fill="#fef9ee" transform="rotate(28 41 35)"/>
+    <ellipse cx="19" cy="35" rx="8" ry="20" fill="#fef9ee" transform="rotate(-28 19 35)"/>
+    <circle cx="30" cy="41" r="5" fill="#f5c842" opacity="0.9"/>
+    <ellipse cx="14" cy="63" rx="12" ry="5" fill="#7ec48a" transform="rotate(-25 14 63)" opacity="0.6"/>
+  </svg>
+  <!-- Lily 4 -->
+  <svg width="44" height="62" viewBox="0 0 44 62" fill="none">
+    <line x1="22" y1="60" x2="22" y2="40" stroke="#5a9e6a" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="22" cy="32" rx="6" ry="14" fill="#ddf0e8" transform="rotate(5 22 32)"/>
+    <ellipse cx="30" cy="27" rx="6" ry="14" fill="#ddf0e8" transform="rotate(28 30 27)"/>
+    <ellipse cx="14" cy="27" rx="5" ry="12" fill="#ddf0e8" transform="rotate(-20 14 27)"/>
+    <circle cx="22" cy="31" r="3.5" fill="#f5c842" opacity="0.85"/>
+  </svg>
+  <!-- Lily 5 -->
+  <svg width="50" height="70" viewBox="0 0 50 70" fill="none">
+    <line x1="25" y1="68" x2="26" y2="45" stroke="#5a9e6a" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="26" cy="38" rx="7" ry="16" fill="#fde8d8" transform="rotate(5 26 38)"/>
+    <ellipse cx="34" cy="33" rx="7" ry="16" fill="#fde8d8" transform="rotate(30 34 33)"/>
+    <ellipse cx="18" cy="33" rx="6" ry="14" fill="#fde8d8" transform="rotate(-25 18 33)"/>
+    <circle cx="26" cy="37" r="4" fill="#f5c842" opacity="0.85"/>
+  </svg>
+  <!-- Lily 6 -->
+  <svg width="44" height="62" viewBox="0 0 44 62" fill="none">
+    <line x1="22" y1="60" x2="21" y2="40" stroke="#5a9e6a" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="21" cy="32" rx="6" ry="14" fill="#fde8f0" transform="rotate(-5 21 32)"/>
+    <ellipse cx="28" cy="27" rx="6" ry="14" fill="#ede8f8" transform="rotate(18 28 27)"/>
+    <ellipse cx="14" cy="27" rx="5" ry="12" fill="#fef9ee" transform="rotate(-25 14 27)"/>
+    <circle cx="21" cy="31" r="3.5" fill="#f5c842" opacity="0.85"/>
+  </svg>
+  <!-- Lily 7 -->
+  <svg width="50" height="70" viewBox="0 0 50 70" fill="none">
+    <line x1="25" y1="68" x2="24" y2="45" stroke="#5a9e6a" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="24" cy="38" rx="7" ry="16" fill="#ddf0e8" transform="rotate(-8 24 38)"/>
+    <ellipse cx="32" cy="33" rx="7" ry="16" fill="#fef9ee" transform="rotate(20 32 33)"/>
+    <ellipse cx="16" cy="33" rx="6" ry="14" fill="#fde8f0" transform="rotate(-32 16 33)"/>
+    <circle cx="24" cy="37" r="4" fill="#f5c842" opacity="0.85"/>
+  </svg>
+</div>
+
+<!-- ══════════════════════════════ NOTES ══════════════════════════════ -->
+<div id="notes">
+  <div class="notes-header observe">
+    <span class="section-label">notes from me to you</span>
+    <h2 class="section-title">open when you <em>need</em></h2>
+  </div>
+
+  <div class="note-card observe" onclick="toggleNote(this)">
+    <div class="note-trigger">when you miss me</div>
+    <div class="note-content">
+      <div class="note-toggle"><div class="note-toggle-line"></div><span>read</span></div>
+      <p>i miss u so so so so much more. like actually, more than you think, more than i probably say. you don't have to miss me alone okay — i'm right here missing you back just as hard.</p>
+      <div class="note-mini-lily">
+        <svg width="80" height="36" viewBox="0 0 80 36" fill="none">
+          <line x1="15" y1="34" x2="14" y2="20" stroke="#5a9e6a" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="30" y1="34" x2="30" y2="16" stroke="#5a9e6a" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="45" y1="34" x2="46" y2="20" stroke="#5a9e6a" stroke-width="1.5" stroke-linecap="round"/>
+          <ellipse cx="14" cy="14" rx="5" ry="10" fill="#fde8f0" transform="rotate(-10 14 14)"/>
+          <ellipse cx="20" cy="11" rx="5" ry="10" fill="#fde8f0" transform="rotate(15 20 11)"/>
+          <circle cx="15" cy="14" r="2.5" fill="#f5c842" opacity="0.9"/>
+          <ellipse cx="30" cy="11" rx="5" ry="10" fill="#ede8f8"/>
+          <ellipse cx="36" cy="8" rx="5" ry="10" fill="#ede8f8" transform="rotate(20 36 8)"/>
+          <circle cx="30" cy="11" r="2.5" fill="#f5c842" opacity="0.9"/>
+          <ellipse cx="46" cy="14" rx="5" ry="10" fill="#ddf0e8" transform="rotate(10 46 14)"/>
+          <ellipse cx="52" cy="11" rx="5" ry="10" fill="#ddf0e8" transform="rotate(25 52 11)"/>
+          <circle cx="46" cy="14" r="2.5" fill="#f5c842" opacity="0.9"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="note-card observe" onclick="toggleNote(this)">
+    <div class="note-trigger">when you want reassurance</div>
+    <div class="note-content">
+      <div class="note-toggle"><div class="note-toggle-line"></div><span>read</span></div>
+      <p>babe. what are you even looking for reassurance for. you know my whole entire heart only loves you. that's not changing. that's never changing. you don't need to wonder — the answer is always you.</p>
+      <div class="note-mini-lily">
+        <svg width="80" height="36" viewBox="0 0 80 36" fill="none">
+          <line x1="15" y1="34" x2="14" y2="20" stroke="#5a9e6a" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="30" y1="34" x2="30" y2="16" stroke="#5a9e6a" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="45" y1="34" x2="46" y2="20" stroke="#5a9e6a" stroke-width="1.5" stroke-linecap="round"/>
+          <ellipse cx="14" cy="14" rx="5" ry="10" fill="#fef9ee" transform="rotate(-10 14 14)"/>
+          <ellipse cx="20" cy="11" rx="5" ry="10" fill="#fef9ee" transform="rotate(15 20 11)"/>
+          <circle cx="15" cy="14" r="2.5" fill="#f5c842" opacity="0.9"/>
+          <ellipse cx="30" cy="11" rx="5" ry="10" fill="#fde8d8"/>
+          <ellipse cx="36" cy="8" rx="5" ry="10" fill="#fde8d8" transform="rotate(20 36 8)"/>
+          <circle cx="30" cy="11" r="2.5" fill="#f5c842" opacity="0.9"/>
+          <ellipse cx="46" cy="14" rx="5" ry="10" fill="#fde8f0" transform="rotate(10 46 14)"/>
+          <ellipse cx="52" cy="11" rx="5" ry="10" fill="#fde8f0" transform="rotate(25 52 11)"/>
+          <circle cx="46" cy="14" r="2.5" fill="#f5c842" opacity="0.9"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="note-card observe" onclick="toggleNote(this)">
+    <div class="note-trigger">when you feel insecure</div>
+    <div class="note-content">
+      <div class="note-toggle"><div class="note-toggle-line"></div><span>read</span></div>
+      <p>my lil chotu motu cute baby. you are genuinely the real one. no one is badder than you, I'm telling you right now. you are so cute it's actually unfair to everyone else. stop looking at yourself like that. look again — that's my favourite person right there.</p>
+      <div class="note-mini-lily">
+        <svg width="80" height="36" viewBox="0 0 80 36" fill="none">
+          <line x1="15" y1="34" x2="14" y2="20" stroke="#5a9e6a" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="30" y1="34" x2="30" y2="16" stroke="#5a9e6a" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="45" y1="34" x2="46" y2="20" stroke="#5a9e6a" stroke-width="1.5" stroke-linecap="round"/>
+          <ellipse cx="14" cy="14" rx="5" ry="10" fill="#ede8f8" transform="rotate(-10 14 14)"/>
+          <ellipse cx="20" cy="11" rx="5" ry="10" fill="#ede8f8" transform="rotate(15 20 11)"/>
+          <circle cx="15" cy="14" r="2.5" fill="#f5c842" opacity="0.9"/>
+          <ellipse cx="30" cy="11" rx="5" ry="10" fill="#fde8f0"/>
+          <ellipse cx="36" cy="8" rx="5" ry="10" fill="#fde8f0" transform="rotate(20 36 8)"/>
+          <circle cx="30" cy="11" r="2.5" fill="#f5c842" opacity="0.9"/>
+          <ellipse cx="46" cy="14" rx="5" ry="10" fill="#fef9ee" transform="rotate(10 46 14)"/>
+          <ellipse cx="52" cy="11" rx="5" ry="10" fill="#fef9ee" transform="rotate(25 52 11)"/>
+          <circle cx="46" cy="14" r="2.5" fill="#f5c842" opacity="0.9"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="note-card observe" onclick="toggleNote(this)">
+    <div class="note-trigger">when you feel hungry</div>
+    <div class="note-content">
+      <div class="note-toggle"><div class="note-toggle-line"></div><span>read</span></div>
+      <p>eat something real please. rice, roti, fruits, bread — anything. just not candy. EAT ACTUAL FOOD. i'm watching. (i'm not watching but also behave.)</p>
+      <div class="note-mini-lily">
+        <svg width="80" height="36" viewBox="0 0 80 36" fill="none">
+          <line x1="15" y1="34" x2="14" y2="20" stroke="#5a9e6a" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="30" y1="34" x2="30" y2="16" stroke="#5a9e6a" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="45" y1="34" x2="46" y2="20" stroke="#5a9e6a" stroke-width="1.5" stroke-linecap="round"/>
+          <ellipse cx="14" cy="14" rx="5" ry="10" fill="#ddf0e8" transform="rotate(-10 14 14)"/>
+          <ellipse cx="20" cy="11" rx="5" ry="10" fill="#ddf0e8" transform="rotate(15 20 11)"/>
+          <circle cx="15" cy="14" r="2.5" fill="#f5c842" opacity="0.9"/>
+          <ellipse cx="30" cy="11" rx="5" ry="10" fill="#fef9ee"/>
+          <ellipse cx="36" cy="8" rx="5" ry="10" fill="#fef9ee" transform="rotate(20 36 8)"/>
+          <circle cx="30" cy="11" r="2.5" fill="#f5c842" opacity="0.9"/>
+          <ellipse cx="46" cy="14" rx="5" ry="10" fill="#fde8d8" transform="rotate(10 46 14)"/>
+          <ellipse cx="52" cy="11" rx="5" ry="10" fill="#fde8d8" transform="rotate(25 52 11)"/>
+          <circle cx="46" cy="14" r="2.5" fill="#f5c842" opacity="0.9"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="note-card observe" onclick="toggleNote(this)">
+    <div class="note-trigger">when you wanna kill me</div>
+    <div class="note-content">
+      <div class="note-toggle"><div class="note-toggle-line"></div><span>read</span></div>
+      <p>maar do mujhe, I probably deserve it. unless I don't — in which case please reconsider, I'd like to stay around a little longer. but even when you're annoyed at me, you're still my favourite person and I'm still not going anywhere.</p>
+      <div class="note-mini-lily">
+        <svg width="80" height="36" viewBox="0 0 80 36" fill="none">
+          <line x1="15" y1="34" x2="14" y2="20" stroke="#5a9e6a" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="30" y1="34" x2="30" y2="16" stroke="#5a9e6a" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="45" y1="34" x2="46" y2="20" stroke="#5a9e6a" stroke-width="1.5" stroke-linecap="round"/>
+          <ellipse cx="14" cy="14" rx="5" ry="10" fill="#fde8f0" transform="rotate(-10 14 14)"/>
+          <ellipse cx="20" cy="11" rx="5" ry="10" fill="#fde8f0" transform="rotate(15 20 11)"/>
+          <circle cx="15" cy="14" r="2.5" fill="#f5c842" opacity="0.9"/>
+          <ellipse cx="30" cy="11" rx="5" ry="10" fill="#ede8f8"/>
+          <ellipse cx="36" cy="8" rx="5" ry="10" fill="#ede8f8" transform="rotate(20 36 8)"/>
+          <circle cx="30" cy="11" r="2.5" fill="#f5c842" opacity="0.9"/>
+          <ellipse cx="46" cy="14" rx="5" ry="10" fill="#fef9ee" transform="rotate(10 46 14)"/>
+          <ellipse cx="52" cy="11" rx="5" ry="10" fill="#fef9ee" transform="rotate(25 52 11)"/>
+          <circle cx="46" cy="14" r="2.5" fill="#f5c842" opacity="0.9"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ MEMORIES ══════════════════════════════ -->
+<section id="memories" style="background:var(--warm-white);">
+  <div style="max-width:700px;margin:0 auto;padding:5rem 2rem;">
+    <div class="observe" style="margin-bottom:3rem;">
+      <span class="section-label">things I know for certain</span>
+      <h2 class="section-title">what <em>us</em> means</h2>
+    </div>
+
+    <div class="memory-item observe">
+      <div class="memory-dot-col">
+        <div class="memory-dot"></div>
+        <div class="memory-line"></div>
+      </div>
+      <div class="memory-text">
+        <strong>always</strong>
+        you are the person I want to tell everything to, first.
+      </div>
+    </div>
+
+    <div class="memory-item observe">
+      <div class="memory-dot-col">
+        <div class="memory-dot"></div>
+        <div class="memory-line"></div>
+      </div>
+      <div class="memory-text">
+        <strong>every day</strong>
+        even on the days we're annoying each other, I'd pick you again without thinking.
+      </div>
+    </div>
+
+    <div class="memory-item observe">
+      <div class="memory-dot-col">
+        <div class="memory-dot"></div>
+        <div class="memory-line"></div>
+      </div>
+      <div class="memory-text">
+        <strong>the truth</strong>
+        you make every regular thing feel like something worth remembering.
+      </div>
+    </div>
+
+    <div class="memory-item observe">
+      <div class="memory-dot-col">
+        <div class="memory-dot"></div>
+        <div class="memory-line"></div>
+      </div>
+      <div class="memory-text">
+        <strong>without question</strong>
+        wherever we end up, I'm glad it's with you.
+      </div>
+    </div>
+
+    <div class="memory-item observe">
+      <div class="memory-dot-col">
+        <div class="memory-dot"></div>
+      </div>
+      <div class="memory-text">
+        <strong>forever</strong>
+        you are so, so loved. more than I probably ever say out loud.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ CLOSING ══════════════════════════════ -->
+<section id="closing">
+  <div class="closing-bg"></div>
+  <!-- Final big bouquet -->
+  <div class="observe" style="position:relative;z-index:1;">
+    <svg width="280" height="140" viewBox="0 0 280 140" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom:1.5rem;">
+      <line x1="50" y1="136" x2="46" y2="90" stroke="#5a9e6a" stroke-width="2" stroke-linecap="round"/>
+      <line x1="85" y1="136" x2="82" y2="76" stroke="#5a9e6a" stroke-width="2" stroke-linecap="round"/>
+      <line x1="115" y1="136" x2="113" y2="66" stroke="#5a9e6a" stroke-width="2" stroke-linecap="round"/>
+      <line x1="140" y1="136" x2="140" y2="60" stroke="#5a9e6a" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="165" y1="136" x2="167" y2="66" stroke="#5a9e6a" stroke-width="2" stroke-linecap="round"/>
+      <line x1="195" y1="136" x2="198" y2="76" stroke="#5a9e6a" stroke-width="2" stroke-linecap="round"/>
+      <line x1="230" y1="136" x2="234" y2="90" stroke="#5a9e6a" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="65" cy="116" rx="14" ry="6" fill="#7ec48a" transform="rotate(-28 65 116)" opacity="0.65"/>
+      <ellipse cx="98" cy="106" rx="13" ry="5" fill="#7ec48a" transform="rotate(-18 98 106)" opacity="0.6"/>
+      <ellipse cx="182" cy="106" rx="13" ry="5" fill="#7ec48a" transform="rotate(18 182 106)" opacity="0.6"/>
+      <ellipse cx="215" cy="116" rx="14" ry="6" fill="#7ec48a" transform="rotate(28 215 116)" opacity="0.65"/>
+      <!-- flowers -->
+      <ellipse cx="46" cy="77" rx="8" ry="18" fill="#fde8f0" transform="rotate(-18 46 77)"/>
+      <ellipse cx="57" cy="71" rx="8" ry="18" fill="#fde8f0" transform="rotate(15 57 71)"/>
+      <ellipse cx="35" cy="72" rx="7" ry="16" fill="#fde8f0" transform="rotate(-45 35 72)"/>
+      <circle cx="46" cy="77" r="4.5" fill="#f5c842" opacity="0.85"/>
+      <ellipse cx="82" cy="63" rx="8" ry="18" fill="#ede8f8" transform="rotate(-12 82 63)"/>
+      <ellipse cx="93" cy="57" rx="8" ry="18" fill="#ede8f8" transform="rotate(20 93 57)"/>
+      <ellipse cx="71" cy="58" rx="7" ry="16" fill="#ede8f8" transform="rotate(-38 71 58)"/>
+      <circle cx="82" cy="63" r="4.5" fill="#f5c842" opacity="0.85"/>
+      <ellipse cx="113" cy="53" rx="9" ry="20" fill="#ddf0e8" transform="rotate(-8 113 53)"/>
+      <ellipse cx="125" cy="46" rx="9" ry="20" fill="#ddf0e8" transform="rotate(22 125 46)"/>
+      <ellipse cx="101" cy="47" rx="8" ry="18" fill="#ddf0e8" transform="rotate(-30 101 47)"/>
+      <circle cx="113" cy="53" r="5" fill="#f5c842" opacity="0.85"/>
+      <!-- center big -->
+      <ellipse cx="140" cy="46" rx="10" ry="23" fill="#fafafa"/>
+      <ellipse cx="153" cy="38" rx="10" ry="23" fill="#fafafa" transform="rotate(25 153 38)"/>
+      <ellipse cx="127" cy="39" rx="9" ry="21" fill="#fafafa" transform="rotate(-25 127 39)"/>
+      <circle cx="140" cy="46" r="5.5" fill="#f5c842" opacity="0.9"/>
+      <line x1="140" y1="40" x2="140" y2="31" stroke="#c8a000" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="143" y1="41" x2="147" y2="33" stroke="#c8a000" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="137" y1="41" x2="133" y2="33" stroke="#c8a000" stroke-width="1.2" stroke-linecap="round"/>
+      <ellipse cx="167" cy="53" rx="9" ry="20" fill="#fde8d8" transform="rotate(8 167 53)"/>
+      <ellipse cx="179" cy="46" rx="9" ry="20" fill="#fde8d8" transform="rotate(30 179 46)"/>
+      <ellipse cx="155" cy="47" rx="8" ry="18" fill="#fde8d8" transform="rotate(-22 155 47)"/>
+      <circle cx="167" cy="53" r="5" fill="#f5c842" opacity="0.85"/>
+      <ellipse cx="198" cy="63" rx="8" ry="18" fill="#fef9ee" transform="rotate(12 198 63)"/>
+      <ellipse cx="210" cy="57" rx="8" ry="18" fill="#fef9ee" transform="rotate(38 210 57)"/>
+      <ellipse cx="186" cy="58" rx="7" ry="16" fill="#fef9ee" transform="rotate(-15 186 58)"/>
+      <circle cx="198" cy="63" r="4.5" fill="#f5c842" opacity="0.85"/>
+      <ellipse cx="234" cy="77" rx="8" ry="18" fill="#fde8f0" transform="rotate(18 234 77)"/>
+      <ellipse cx="246" cy="71" rx="8" ry="18" fill="#ede8f8" transform="rotate(45 246 71)"/>
+      <ellipse cx="222" cy="72" rx="7" ry="16" fill="#fef9ee" transform="rotate(-10 222 72)"/>
+      <circle cx="234" cy="77" r="4.5" fill="#f5c842" opacity="0.85"/>
+      <!-- ribbon -->
+      <path d="M78 130 Q140 140 202 130" stroke="#e8a0b4" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <h2 class="closing-title observe" style="position:relative;z-index:1;">
+    you are so loved,<br/>muskan.
+  </h2>
+  <p class="closing-text observe" style="position:relative;z-index:1;">
+    every version of you — the happy one, the tired one, the hangry one, the insecure one — I love them all. keep this page for whenever you need a reminder.
+  </p>
+  <p class="closing-sig observe" style="position:relative;z-index:1;">yours, always ˚✿</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  made with love &nbsp;·&nbsp; for muskan &nbsp;·&nbsp; always
+</footer>
+
+<script>
+  // ── Scroll reveal ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in-view');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.observe').forEach(el => observer.observe(el));
+
+  // ── Note toggle ──
+  function toggleNote(card) {
+    card.classList.toggle('open');
+  }
+
+  // ── Music: YouTube embed with romantic old English songs ──
+  const songs = [
+    { id: 'nfWlot6h_JM', title: "Can't Help Falling in Love — Elvis Presley" },
+    { id: '2X_2IdybTV0', title: "La Vie en Rose — Édith Piaf" },
+    { id: 'VrDfSZ_6f4U', title: "At Last — Etta James" },
+    { id: 'Ho2gFZiYuQY', title: "Wonderful Tonight — Eric Clapton" },
+    { id: 'FPt8r20-bE8', title: "When I Fall in Love — Nat King Cole" },
+  ];
+
+  let currentSong = 0;
+  let playing = false;
+  const player = document.getElementById('yt-player');
+  const label = document.getElementById('song-label');
+  const iconPlay = document.getElementById('icon-play');
+  const iconPause = document.getElementById('icon-pause');
+
+  function loadSong(idx) {
+    const s = songs[idx];
+    player.src = `https://www.youtube.com/embed/${s.id}?autoplay=1&loop=1&playlist=${s.id}&enablejsapi=1`;
+    label.textContent = '♩ ' + s.title;
+    label.classList.add('visible');
+  }
+
+  function toggleMusic() {
+    if (!playing) {
+      loadSong(currentSong);
+      playing = true;
+      iconPlay.style.display = 'none';
+      iconPause.style.display = 'block';
+    } else {
+      player.src = '';
+      playing = false;
+      iconPlay.style.display = 'block';
+      iconPause.style.display = 'none';
+      label.classList.remove('visible');
+    }
+  }
+</script>
+
+</body>
+</html>
